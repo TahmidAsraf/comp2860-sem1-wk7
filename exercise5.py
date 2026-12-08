@@ -40,7 +40,7 @@ class VigenereCipher:
         if forward:
             position = (position + shift)%26
         else:
-            postion= (position - shift)%26
+            position= (position - shift)%26
 
 
         shifted_letter = chr(position+self.offset)
@@ -74,9 +74,8 @@ class VigenereCipher:
         for i in range(plaintext_length):
             letter = self.keyword[i%len(self.keyword)]
         #making key the same length as the plain text
-
-        shift = ord(letter) - self.offset
-        shift_list.append(shift)
+            shift = ord(letter) - self.offset
+            shift_list.append(shift)
         #makes each letter a numerical shift
         
         return shift_list
@@ -113,7 +112,7 @@ class VigenereCipher:
 
 
         for i in range(len(plaintext)):
-            ciphertext +=self.__shift_letter(plaintext[1], shift_list[i], True)
+            ciphertext +=self.__shift_letter(plaintext[i], shift_list[i], True)
 
         return ciphertext
 
@@ -143,7 +142,7 @@ class VigenereCipher:
         """
 
         ciphertext = ciphertext.upper()
-        ciphertext = ''.join(letter for letter in ciphertext if 'A' <= letter <= 'b')
+        ciphertext = ''.join(letter for letter in ciphertext if 'A' <= letter <= 'Z')
 #all uppercase and removes none letter characters 
 
         shift_list = self.__generate_shift_list(len(ciphertext))
