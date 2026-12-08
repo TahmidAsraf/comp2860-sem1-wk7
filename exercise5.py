@@ -34,7 +34,17 @@ class VigenereCipher:
         str
             The shifted letter.
         """
-        shifted_letter = ''
+        position = ord(letter)- self.offset
+       #lets letter go to its alphabetical number
+
+        if forward:
+            position = (position + shift)%26
+        else:
+            postion= (position - shift)%26
+
+
+        shifted_letter = chr(position+self.offset)
+
         return shifted_letter
 
     def __generate_shift_list(self, plaintext_length: int):
@@ -58,7 +68,17 @@ class VigenereCipher:
         list
             A list of shifts (integers).
         """
+
         shift_list = []
+
+        for i in range(plaintext_length):
+            letter = self.keyword[i%len(self.keyword)]
+        #making key the same length as the plain text
+
+        shift = ord(letter) - self.offset
+        shift_list.append(shift)
+        #makes each letter a numerical shift
+        
         return shift_list
 
     def encrypt(self, plaintext: str):
@@ -82,7 +102,19 @@ class VigenereCipher:
         str
             The ciphertext string.
         """
+        plaintext = plaintext.upper()
+        plaintext = ''.join(letter for letter in plaintext if 'A' <= letter <= 'Z')
+#makes everything uppercase and removes any non alphabetter characters
+
+        shift_list = self.__generate_shift_list(len(plaintext))
+
+
         ciphertext = ''
+
+
+        for i in range(len(plaintext)):
+            ciphertext +=self.__shift_letter(plaintext[1], shift_list[i], True)
+
         return ciphertext
 
     def decrypt(self, ciphertext: str):
@@ -109,7 +141,20 @@ class VigenereCipher:
         str
             The plaintext string.
         """
+
+        ciphertext = ciphertext.upper()
+        ciphertext = ''.join(letter for letter in ciphertext if 'A' <= letter <= 'b')
+#all uppercase and removes none letter characters 
+
+        shift_list = self.__generate_shift_list(len(ciphertext))
+        #create lift of the shifts
+
         plaintext = ''
+
+        for i in range(len(ciphertext)):
+            plaintext += self.__shift_letter( ciphertext[i], shift_list[i], False)
+
+
         return plaintext
 
 
